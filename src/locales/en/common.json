@@ -99,6 +99,42 @@
     "title": "Projects",
     "projects": [
       {
+        "title": "TANDEM non-profit website",
+        "description": "Autonomous design and development of the website for TANDEM, a civic tech non-profit that makes city council decisions easy to understand. Town search through the geo.api.gouv.fr API, map of pilot towns, per-town donations via HelloAsso, abuse-protected contact form. Privacy by design: minimal data collection, self-hosted Matomo analytics with no tracking cookies, sovereign hosting on Scaleway, privacy policy drafting. Visual identity and UX/UI aligned with the ChatVote app. Project since August 2026",
+        "image": "/src/images/projects/site-tandem-nextjs.png",
+        "techs": [
+          "Nextjs",
+          "TypeScript",
+          "Figma",
+          "Matomo",
+          "HelloAsso",
+          "Scaleway",
+          "GDPR"
+        ],
+        "code": "Code",
+        "code_url": "https://github.com/TANDEM-Association/TNDM.FR",
+        "preview": "See the website",
+        "preview_url": "https://tndm.fr?mtm_campaign=madebyaugustin&mtm_source=madebyaugustin&mtm_medium=referral&mtm_content=portfolio-projects"
+      },
+      {
+        "title": "ChatVote: chat with an AI to understand what your town hall decides",
+        "description": "Product management and development of ChatVote, TANDEM's app that turns city council minutes into clear, neutral and sourced summaries, with an AI assistant to ask questions. OCR and ETL pipeline to extract resolutions from official PDFs, then RAG for the chat, working with ZAQ AI. No account and no geolocation: users pick their town manually. TDD approach, audits and continuous improvement loops, fewer dependencies. Discovery and Delivery led end to end, from the pilot town (Saint-Saturnin) to scaling up. Project since August 2026",
+        "image": "/src/images/projects/app-chatvote.png",
+        "techs": [
+          "Astro",
+          "TypeScript",
+          "PostgreSQL",
+          "RAG",
+          "OCR",
+          "ETL",
+          "Product Management"
+        ],
+        "code": "Code",
+        "code_url": "https://github.com/TANDEM-Association/chatvote-v2",
+        "preview": "See the app",
+        "preview_url": "https://chatvote.org?mtm_campaign=madebyaugustin&mtm_source=madebyaugustin&mtm_medium=referral&mtm_content=portfolio-projects"
+      },
+      {
         "title": "APMF e-commerce shop",
         "description": "Full autonomous development of an e-commerce shop in Next.js, backed by Payloadheadless CMS, for the Association Pour la Médiation Familiale. User journey and page templates designed by myself, order and product contents management from Payload CMS, payment processing with Stripe. CI/CD on Azure DevOps. Project from July to September 2025",
         "image": "/src/images/projects/boutique-apmf-nextjs-payloadcms.png",
@@ -113,7 +149,7 @@
         ],
         "code": "Private repo",
         "code_url": "https://github.com/gusgusgusgusgus/",
-        "preview": "See project in production",
+        "preview": "See the shop",
         "preview_url": "https://apmf.fr/boutique"
       },
       {
@@ -131,7 +167,7 @@
         ],
         "code": "Private repo",
         "code_url": "https://github.com/gusgusgusgusgus/",
-        "preview": "See project in production",
+        "preview": "See this website",
         "preview_url": "https://apmf.fr/"
       },
       {
@@ -149,7 +185,7 @@
         ],
         "code": "Code",
         "code_url": "https://github.com/gusgusgusgusgus/portfolio-website-astrojs",
-        "preview": "See this project",
+        "preview": "See this website",
         "preview_url": "https://www.madebyaugustin.com"
       },
       {

@@ -169,6 +169,51 @@ html {
     color: #000;
     transition: var(--transition-bg), var(--transition-text);
   }
+
+  .matomo {
+    background-color: #c9d8f5;
+    transition: var(--transition-bg);
+  }
+
+  .helloasso {
+    background-color: #d6ccf5;
+    transition: var(--transition-bg);
+  }
+
+  .scaleway {
+    background-color: #e0c8f0;
+    transition: var(--transition-bg);
+  }
+
+  .rgpd {
+    background-color: #f2c9c9;
+    transition: var(--transition-bg);
+  }
+
+  .gdpr {
+    background-color: #f2c9c9;
+    transition: var(--transition-bg);
+  }
+
+  .rag {
+    background-color: #f5d9b0;
+    transition: var(--transition-bg);
+  }
+
+  .ocr {
+    background-color: #e8e0c0;
+    transition: var(--transition-bg);
+  }
+
+  .etl {
+    background-color: #c8e6dc;
+    transition: var(--transition-bg);
+  }
+
+  .product-management {
+    background-color: #f5c8a8;
+    transition: var(--transition-bg);
+  }
 }
 
 html.dark {
@@ -302,5 +347,41 @@ html.dark {
 
   .mailchimp {
     background-color: #7f6932;
+  }
+
+  .matomo {
+    background-color: #2f4a7a;
+  }
+
+  .helloasso {
+    background-color: #4a3a8a;
+  }
+
+  .scaleway {
+    background-color: #5a2f72;
+  }
+
+  .rgpd {
+    background-color: #7f3232;
+  }
+
+  .gdpr {
+    background-color: #7f3232;
+  }
+
+  .rag {
+    background-color: #7a5a20;
+  }
+
+  .ocr {
+    background-color: #6b6030;
+  }
+
+  .etl {
+    background-color: #2f6b5a;
+  }
+
+  .product-management {
+    background-color: #8a4a20;
   }
 }

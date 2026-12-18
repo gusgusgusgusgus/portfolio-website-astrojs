@@ -99,6 +99,42 @@
     "title": "Projets",
     "projects": [
       {
+        "title": "Site de l'association TANDEM",
+        "description": "Conception et développement en autonomie du site de TANDEM, association de civic tech qui rend lisibles les décisions des conseils municipaux. Recherche de commune via l'API geo.api.gouv.fr, carte des communes pilotes, dons par commune via HelloAsso, formulaire de contact protégé contre les abus. Privacy by design : collecte de données minimale, mesure d'audience Matomo auto-hébergée sans cookie de suivi, hébergement souverain chez Scaleway, rédaction de la politique de confidentialité. Charte graphique et UX/UI harmonisées avec l'app ChatVote. Projet depuis août 2026",
+        "image": "/src/images/projects/site-tandem-nextjs.png",
+        "techs": [
+          "Nextjs",
+          "TypeScript",
+          "Figma",
+          "Matomo",
+          "HelloAsso",
+          "Scaleway",
+          "RGPD"
+        ],
+        "code": "Voir le code",
+        "code_url": "https://github.com/TANDEM-Association/TNDM.FR",
+        "preview": "Voir le site",
+        "preview_url": "https://tndm.fr/?mtm_campaign=madebyaugustin&mtm_source=madebyaugustin&mtm_medium=referral&mtm_content=portfolio-projects"
+      },
+      {
+        "title": "ChatVote : Chat avec une IA pour comprendre ce que décide sa mairie",
+        "description": "Product management et développement de ChatVote, l'app de TANDEM qui transforme les procès-verbaux de conseils municipaux en résumés clairs, neutres et sourcés, avec un assistant IA pour poser ses questions. Pipeline OCR et ETL pour extraire les délibérations des PDF officiels, puis RAG pour le chat, en lien avec ZAQ AI. Pas de compte ni de géolocalisation : la commune est choisie manuellement. Approche TDD, audits et boucles d'amélioration continues, réduction des dépendances. Discovery et Delivery menées de bout en bout, de la commune pilote (Saint-Saturnin) au passage à l'échelle. Projet depuis août 2026",
+        "image": "/src/images/projects/app-chatvote.png",
+        "techs": [
+          "Astro",
+          "TypeScript",
+          "PostgreSQL",
+          "RAG",
+          "OCR",
+          "ETL",
+          "Product Management"
+        ],
+        "code": "Voir le code",
+        "code_url": "https://github.com/TANDEM-Association/chatvote-v2",
+        "preview": "Voir l'app",
+        "preview_url": "https://chatvote.org?mtm_campaign=madebyaugustin&mtm_source=madebyaugustin&mtm_medium=referral&mtm_content=portfolio-projects"
+      },
+      {
         "title": "Boutique e-commerce APMF",
         "description": "Développement en full autonomie d'une boutique e-commerce en Next.js, adossée au headless CMS Payload, pour le compte de l'Association Pour la Médiation Familiale. Parcours et templates de pages designés par moi-même, gestion des commandes et produits depuis le CMS de Payload, gestion des paiements avec Stripe. CI/CD sur Azure DevOps. Projet de juillet à septembre 2025",
         "image": "/src/images/projects/boutique-apmf-nextjs-payloadcms.png",
@@ -113,7 +149,7 @@
         ],
         "code": "Repo privé",
         "code_url": "https://github.com/gusgusgusgusgus/",
-        "preview": "Voir le projet en production",
+        "preview": "Voir la boutique",
         "preview_url": "https://apmf.fr/boutique"
       },
       {
@@ -131,7 +167,7 @@
         ],
         "code": "Repo privé",
         "code_url": "https://github.com/gusgusgusgusgus/",
-        "preview": "Voir le projet en production",
+        "preview": "Voir le site",
         "preview_url": "https://apmf.fr/"
       },
       {
@@ -147,9 +183,9 @@
           "SEO",
           "Vercel"
         ],
-        "code": "Code",
+        "code": "Voir le code",
         "code_url": "https://github.com/gusgusgusgusgus/portfolio-website-astrojs",
-        "preview": "Voir ce projet",
+        "preview": "Voir le site",
         "preview_url": "https://madebyaugustin.com"
       },
       {
