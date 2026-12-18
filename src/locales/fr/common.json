@@ -11,12 +11,12 @@
       "href": "#a-propos-de-moi"
     },
     {
-      "label": "Expériences",
-      "href": "#experience"
-    },
-    {
       "label": "Projets",
       "href": "#projets"
+    },
+    {
+      "label": "Expériences",
+      "href": "#experience"
     },
     {
       "label": "Contact",
