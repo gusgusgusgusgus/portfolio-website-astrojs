@@ -19,18 +19,48 @@ const json = (body: unknown, status = 200, headers: HeadersInit = {}) =>
     headers: { "Content-Type": "application/json", ...headers },
   })
 
-export const POST: APIRoute = async ({ request }) => {
-  // 1. Same-origin
+const isSameOrigin = (request: Request) => {
   const origin = request.headers.get("origin")
   const host =
     request.headers.get("x-forwarded-host") ?? request.headers.get("host")
-  let originHost: string | null = null
+  if (!origin || !host) return false
   try {
-    originHost = origin ? new URL(origin).host : null
+    return new URL(origin).host === host
   } catch {
-    originHost = null
+    return false
   }
-  if (!originHost || !host || originHost !== host) {
+}
+
+// Objet JSON (pas un tableau ni une primitive), sinon null
+const parseJsonObject = (raw: string): Record<string, unknown> | null => {
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return null
+    }
+    return parsed as Record<string, unknown>
+  } catch {
+    return null
+  }
+}
+
+const emailText = (name: string, email: string, message: string) =>
+  `Bonjour,
+
+Vous avez reçu un message depuis le formulaire de contact de ${SITE_NAME}.
+
+Nom : ${name}
+Email : ${email}
+
+Message :
+${message}
+
+—
+Répondez directement à cet email pour écrire à l'expéditeur.`
+
+export const POST: APIRoute = async ({ request }) => {
+  // 1. Same-origin
+  if (!isSameOrigin(request)) {
     return json({ error: "Origine refusée." }, 403)
   }
 
@@ -61,14 +91,8 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   // 4. Parse JSON
-  let data: Record<string, unknown>
-  try {
-    const parsed: unknown = JSON.parse(raw)
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      throw new Error("not an object")
-    }
-    data = parsed as Record<string, unknown>
-  } catch {
+  const data = parseJsonObject(raw)
+  if (!data) {
     return json({ error: "Requête invalide." }, 400)
   }
 
@@ -102,18 +126,7 @@ export const POST: APIRoute = async ({ request }) => {
       to,
       replyTo: values.email,
       subject: `Demande de contact de ${values.name} reçue depuis ${SITE_NAME}`,
-      text: `Bonjour,
-
-Vous avez reçu un message depuis le formulaire de contact de ${SITE_NAME}.
-
-Nom : ${values.name}
-Email : ${values.email}
-
-Message :
-${values.message}
-
-—
-Répondez directement à cet email pour écrire à l'expéditeur.`,
+      text: emailText(values.name, values.email, values.message),
     })
     if (error) {
       console.error("Contact: erreur Resend", error)
