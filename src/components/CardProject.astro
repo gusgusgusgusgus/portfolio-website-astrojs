@@ -31,6 +31,12 @@ const {
 const images = import.meta.glob<{ default: ImageMetadata }>(
   "/src/images/projects/*.{jpeg,jpg,png}"
 )
+// "", "#" ou URL absente : pas de lien (sinon "#" ramène en haut de page)
+const isUrl = (url: string) => /^https?:\/\//.test(url)
+const hasPreview = isUrl(preview_url)
+const hasCode = isUrl(code_url)
+const externalLink = { target: "_blank", rel: "noopener noreferrer" }
+
 if (!images[src])
   throw new Error(
     `"${src}" no existe en: "/src/images/projects/*.{jpeg,jpg,png}"`
@@ -39,19 +45,34 @@ if (!images[src])
 
 <section class="card-project">
   <div>
-    <a href="#">
-      <Picture
-        src={images[src]()}
-        alt={alt}
-        width={434}
-        height={288}
-        formats={['avif', 'webp']}
-        fallbackFormat="webp"
-      />
-    </a>
+    {
+      hasPreview ? (
+        <a href={preview_url} {...externalLink}>
+          <Picture
+            src={images[src]()}
+            alt={alt}
+            width={434}
+            height={288}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+          />
+        </a>
+      ) : (
+        <Picture
+          src={images[src]()}
+          alt={alt}
+          width={434}
+          height={288}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+        />
+      )
+    }
   </div>
   <div class="description">
-    <h3><a href="#">{title}</a></h3>
+    <h3>
+      {hasPreview ? <a href={preview_url} {...externalLink}>{title}</a> : title}
+    </h3>
     <div class="badges">
       {
         techs.map((tech) => {
@@ -68,14 +89,32 @@ if (!images[src])
     </div>
     <p>{description}</p>
     <div class="links">
-      <a href={code_url} target="_blank" rel="noopener noreferrer">
-        <Icon name="github" size={24} />
-        {code}
-      </a>
-      <a href={preview_url} target="_blank" rel="noopener noreferrer">
-        <Icon name="link" size={24} />
-        {preview}
-      </a>
+      {
+        hasCode ? (
+          <a href={code_url} {...externalLink}>
+            <Icon name="github" size={24} />
+            {code}
+          </a>
+        ) : (
+          <span class="link-disabled">
+            <Icon name="github" size={24} />
+            {code}
+          </span>
+        )
+      }
+      {
+        hasPreview ? (
+          <a href={preview_url} {...externalLink}>
+            <Icon name="link" size={24} />
+            {preview}
+          </a>
+        ) : (
+          <span class="link-disabled">
+            <Icon name="link" size={24} />
+            {preview}
+          </span>
+        )
+      }
     </div>
   </div>
 </section>
@@ -138,7 +177,8 @@ if (!images[src])
         align-items: center;
         gap: 16px;
 
-        & a {
+        & a,
+        & .link-disabled {
           display: inline-flex;
           align-items: center;
           gap: 10px;
@@ -154,6 +194,12 @@ if (!images[src])
           &:hover {
             background-color: var(--bg-secondary-color);
           }
+        }
+
+        & .link-disabled {
+          border-style: dashed;
+          opacity: 0.6;
+          cursor: default;
         }
       }
 
