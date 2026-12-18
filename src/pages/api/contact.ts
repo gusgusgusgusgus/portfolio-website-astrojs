@@ -45,8 +45,12 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   // 3. Rate limit par IP
+  // Derrière Traefik, l'IP réelle du client est la DERNIÈRE de
+  // X-Forwarded-For (ajoutée par le proxy) ; les précédentes peuvent être
+  // falsifiées par le client.
   const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
+    request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ||
+    "unknown"
   const limit = rateLimit(ip, { limit: 5, windowMs: 10 * 60 * 1000 })
   if (!limit.ok) {
     return json(
