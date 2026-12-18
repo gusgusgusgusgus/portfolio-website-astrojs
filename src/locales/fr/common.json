@@ -12,7 +12,7 @@
     },
     {
       "label": "Expériences",
-      "href": "#experience-recente"
+      "href": "#experience"
     },
     {
       "label": "Projets",
@@ -31,69 +31,8 @@
     "cta": "Me contacter"
   },
   "experience": {
-    "title": "Expérience récente",
-    "jobs": {
-      "jobs_title": [
-        "Product Manager & Builder",
-        "Développeur Web freelance",
-        "Développeur Web junior",
-        "Formation Développeur Web Oclock.io"
-      ],
-      "jobs_description": [
-        {
-          "title": "Product Manager & Builder",
-          "time": ["Août 2026", "Maintenant"],
-          "description": "Product Management : Discovery et Delivery en cours, Growth & Scale à venir :-).<br>Développement en autonomie du site de l'association (https://tndm.fr) et de l'app (https://chatvote.org/) en frameworks Javascript récents (Next & Astro).<br>Minimalisation de la data récoltée et utilisée, sécurisation par design, réduction des dépendances, simplification.<br>TDD, audits et boucles d'amélioration.<br>Uniformisation de la charte graphique et conception de l'UX/UI sur les deux interfaces.<br>Mise en place des politiques de confidentialité, etc.<br>Interfaçage avec <a href=\"https://www.zaq.ai/\" target=\"_blank\" rel=\"noopener noreferrer\">ZAQ AI</a> pour la gestion du chat.",
-          "list": [
-            "Astro & Next.js (React)",
-            "Typescript",
-            "PostgreSQL",
-            "OCR, ETL & RAG pour le chat"
-          ]
-        },
-        {
-          "title": "Développeur Web freelance",
-          "time": ["Juillet 2025", "Maintenant"],
-          "description": "Durant l'été 2025 j'ai développé en autonomie la section e-commerce du site d'un client. Boutique développée en Next.js, adossée au Headless CMS Payload pour en gérer le contenu, les prix, promotions et le suivi des commandes clients. J'ai ensuite travaillé de septembre 2025 jusqu'à février 2026 sur une série de nouvelles features pour le SaaS <a href=\"https://www.dcrypte.fr/data-house/\" target=\"_blank\" rel=\"noopener noreferrer\">Datahouse</a> de Dcrypte. Je crée des sites pour des clients depuis.",
-          "list": [
-            "Next.js (React)",
-            "Payload CMS",
-            "PandaCSS",
-            "Local API & API REST",
-            "PostgreSQL, MongoDB",
-            "Intégrations API (Stripe)",
-            "CI/CD sur Azure DevOps"
-          ]
-        },
-        {
-          "title": "Développeur Web junior",
-          "time": ["Novembre 2024", "Juin 2025"],
-          "description": "En collaboration avec le CTO et une équipe de 2 développeurs, conception et implémentation de fonctionnalités sur des sites web clients ainsi que sur le SaaS de l'entreprise.",
-          "list": [
-            "Next.js (React)",
-            "Payload CMS",
-            "PandaCSS",
-            "CI/CD sur Vercel"
-          ]
-        },
-        {
-          "title": "Formation Développeur Web Oclock.io",
-          "time": ["Décembre 2023", "Juin 2024"],
-          "description": "798 heures intensives sur 5 mois + projet de fin d'étude et passage du Titre Professionnel. https://www.oclock.io",
-          "list": [
-            "HTML5/CSS3",
-            "Javacript : React.js, Node.js",
-            "Git",
-            "POO",
-            "SQL, Sequelize, MongoDB",
-            "API REST",
-            "Redis",
-            "Spécialisation sur le frontend avec React",
-            "Titre Professionnel DWWM obtenu en mai 2025"
-          ]
-        }
-      ]
-    }
+    "title": "Expérience",
+    "stack_label": "Stack :"
   },
   "projects": {
     "title": "Projets",

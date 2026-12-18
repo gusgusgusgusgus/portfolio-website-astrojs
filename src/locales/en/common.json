@@ -12,7 +12,7 @@
     },
     {
       "label": "Experience",
-      "href": "/en/#recent-work-experience"
+      "href": "/en/#experience"
     },
     {
       "label": "Projects",
@@ -31,69 +31,8 @@
     "cta": "Contact me"
   },
   "experience": {
-    "title": "Recent work experience",
-    "jobs": {
-      "jobs_title": [
-        "Product Manager & Builder",
-        "Freelance Web Developer",
-        "Junior Web Developer",
-        "Retraining to become Fullstack JS Web Developer"
-      ],
-      "jobs_description": [
-        {
-          "title": "Product Manager & Builder",
-          "time": ["August 2026", "Present"],
-          "description": "Product Management: Discovery and Delivery under way, Growth & Scale coming up :-).<br>Independent development of the association's website (https://tndm.fr) and app (https://chatvote.org/) using recent JavaScript frameworks (Next & Astro).<br>Minimizing the data collected and used, security by design, fewer dependencies, simplification.<br>TDD, audits and improvement loops.<br>Harmonized visual identity and UX/UI design across both interfaces.<br>Set-up of privacy policies, etc.<br>Integration with <a href=\"https://www.zaq.ai/\" target=\"_blank\" rel=\"noopener noreferrer\">ZAQ AI</a> for chat management.",
-          "list": [
-            "Astro & Next.js (React)",
-            "Typescript",
-            "PostgreSQL",
-            "OCR, ETL & RAG for the chat"
-          ]
-        },
-        {
-          "title": "Freelance Web Developer",
-          "time": ["July 2025", "Present"],
-          "description": "During summer 2025, I independently developed the e-commerce section of a client's website. Shop built with Next.js, backed by Headless CMS Payload to manage content, prices, promotions and customer order tracking. I then worked from September 2025 to February 2026 on a series of new features for Dcrypte's SaaS <a href=\"https://www.dcrypte.fr/data-house/\" target=\"_blank\" rel=\"noopener noreferrer\">Datahouse</a>. I am building apps and website for clients since.",
-          "list": [
-            "Next.js (React)",
-            "Payload CMS",
-            "PandaCSS",
-            "Local API & REST API",
-            "PostgreSQL, MongoDB",
-            "API integrations (Stripe)",
-            "CI/CD on Azure DevOps"
-          ]
-        },
-        {
-          "title": "Junior Web Developer",
-          "time": ["November 2024", "June 2025"],
-          "description": "In collaboration with the CTO and a team of 2 developers, design and implementation of features on client websites as well as on the company's SaaS.",
-          "list": [
-            "Next.js (React)",
-            "Payload CMS",
-            "PandaCSS",
-            "CI/CD on Vercel"
-          ]
-        },
-        {
-          "title": "Retraining to become Fullstack JS Web Developer",
-          "time": ["December 2023", "June 2024"],
-          "description": "798 intensive hours over 5 months + end-of-studies project and Professional Title certification. https://www.oclock.io",
-          "list": [
-            "HTML5/CSS3",
-            "Javascript: React.js, Node.js",
-            "Git",
-            "OOP",
-            "SQL, Sequelize, MongoDB",
-            "REST API",
-            "Redis",
-            "Frontend specialization with React",
-            "Professional Title DWWM obtained in May 2025"
-          ]
-        }
-      ]
-    }
+    "title": "Experience",
+    "stack_label": "Stack:"
   },
   "projects": {
     "title": "Projects",

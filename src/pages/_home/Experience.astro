@@ -1,11 +1,13 @@
 ---
-import { t } from "i18n:astro"
+import { getLocale, t } from "i18n:astro"
+import { experience } from "@data/experience"
 
-const { title, jobs } = t("experience", {
+const { title, stack_label: stackLabel } = t("experience", {
   returnObjects: true,
 })
 
-const { jobs_title: jobsTitle, jobs_description: jobsDescription } = jobs
+const jobsDescription = experience[getLocale()]
+const jobsTitle = jobsDescription.map(({ tab }) => tab)
 
 const normalizeTitle = title
   .toLowerCase()
@@ -35,7 +37,7 @@ const normalizeTitle = title
     </div>
     <div class="jobs-descriptions">
       {
-        jobsDescription.map(({ title, time, description, list }, index) => (
+        jobsDescription.map(({ title, time, description, list, stack }, index) => (
           <div class:list={['description tabcontent', { active: index === 0 }]}>
             <h3>{title}</h3>
             <div class="job-time">
@@ -50,11 +52,18 @@ const normalizeTitle = title
               {time.length <= 1 && <span class="badge">maintenant</span>}
             </div>
             <p set:html={description} />
-            <ul>
-              {list.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+            {list.length > 0 && (
+              <ul>
+                {list.map((item) => (
+                  <li set:html={item} />
+                ))}
+              </ul>
+            )}
+            {stack.length > 0 && (
+              <p class="job-stack">
+                <strong>{stackLabel}</strong> {stack.join(' · ')}
+              </p>
+            )}
           </div>
         ))
       }
@@ -203,6 +212,10 @@ const normalizeTitle = title
 
         p {
           text-wrap: pretty;
+        }
+
+        & .job-stack {
+          font-size: 0.875rem;
         }
 
         & .headline-4,
