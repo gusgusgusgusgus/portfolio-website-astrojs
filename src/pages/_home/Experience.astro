@@ -21,7 +21,7 @@ const normalizeTitle = title
   <section class="jobs">
     <div class="job-title">
       {
-        jobsTitle.map((title, index) => (
+        jobsTitle.map(({ role, meta }, index) => (
           <button
             class:list={[
               'headline-3 tabbutton',
@@ -30,14 +30,15 @@ const normalizeTitle = title
               }
             ]}
           >
-            {title}
+            <span class="tab-role">{role}</span>
+            <span class="tab-meta">{meta}</span>
           </button>
         ))
       }
     </div>
     <div class="jobs-descriptions">
       {
-        jobsDescription.map(({ title, time, description, list, stack }, index) => (
+        jobsDescription.map(({ title, time, description, list, stack, roles }, index) => (
           <div class:list={['description tabcontent', { active: index === 0 }]}>
             <h3>{title}</h3>
             <div class="job-time">
@@ -51,7 +52,7 @@ const normalizeTitle = title
               ))}
               {time.length <= 1 && <span class="badge">maintenant</span>}
             </div>
-            <p set:html={description} />
+            {description && <p set:html={description} />}
             {list.length > 0 && (
               <ul>
                 {list.map((item) => (
@@ -64,6 +65,24 @@ const normalizeTitle = title
                 <strong>{stackLabel}</strong> {stack.join(' · ')}
               </p>
             )}
+            {roles?.map((role) => (
+              <div class="job-role">
+                <h4>{role.title}</h4>
+                <div class="job-time">
+                  <time class="headline-4">{role.time[0]}</time>
+                  <span>—</span>
+                  <time class="headline-4">{role.time[1]}</time>
+                </div>
+                {role.description && <p set:html={role.description} />}
+                {role.list.length > 0 && (
+                  <ul>
+                    {role.list.map((item) => (
+                      <li set:html={item} />
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
           </div>
         ))
       }
@@ -132,6 +151,19 @@ const normalizeTitle = title
         cursor: pointer;
         text-align: left;
         white-space: nowrap;
+
+        & .tab-role,
+        & .tab-meta {
+          display: block;
+          pointer-events: none;
+        }
+
+        & .tab-meta {
+          margin-top: 4px;
+          font-size: 0.8125rem;
+          font-weight: 400;
+          color: var(--text-description-color);
+        }
 
         &::before {
           content: '';
@@ -218,6 +250,16 @@ const normalizeTitle = title
           font-size: 0.875rem;
         }
 
+        & .job-role {
+          margin-top: 32px;
+          padding-left: 16px;
+          border-left: 1px solid var(--border-color);
+
+          & > * + * {
+            margin-top: 12px;
+          }
+        }
+
         & .headline-4,
         & p,
         & ul {
@@ -243,11 +285,8 @@ const normalizeTitle = title
     '.tabcontent'
   ) as NodeListOf<HTMLDivElement>
 
-  tabButtons.forEach((button) => {
-    button.addEventListener('click', (event) => {
-      const target = event.target as HTMLButtonElement
-      const index = Array.from(tabButtons).indexOf(target)
-
+  tabButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
       tabButtons.forEach((button) => {
         button.classList.remove('active')
       })

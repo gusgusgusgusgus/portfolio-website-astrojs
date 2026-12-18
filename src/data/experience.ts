@@ -1,12 +1,12 @@
 import type { Locale } from "i18n:astro"
 
 // Contenu de la section Expérience. Gardé hors des fichiers de traduction :
-// i18next infère un type littéral de tout le JSON, et 15 entrées rendaient
+// i18next infère un type littéral de tout le JSON, et une quinzaine d'entrées rendaient
 // cette inférence trop profonde pour astro check.
 
 export type Job = {
-  /** Libellé court de l'onglet */
-  tab: string
+  /** Onglet : rôle court, puis « entreprise · années » en plus discret */
+  tab: { role: string; meta: string }
   title: string
   /** [début, fin] */
   time: [string, string]
@@ -16,16 +16,20 @@ export type Job = {
   list: string[]
   /** Technos, affichées sur une ligne ; vide pour les postes non tech */
   stack: string[]
+  /** Postes successifs chez un même employeur, affichés dans un seul onglet */
+  roles?: Role[]
 }
+
+export type Role = Pick<Job, "title" | "time" | "description" | "list">
 
 export const experience: Record<Locale, Job[]> = {
   fr: [
     {
-      tab: "TANDEM",
+      tab: { role: "Product Manager & Builder", meta: "TANDEM · 2026 – auj." },
       title: "Product Manager & Builder — TANDEM",
       time: ["Août 2026", "Maintenant"],
       description:
-        "Freelance · Paris · À distance<br><br>Product Management : Discovery et Delivery en cours, Growth & Scale à venir.",
+        "Product Management : Discovery et Delivery en cours, Growth & Scale à venir.",
       list: [
         'Développement en autonomie du site de l\'association (<a href="https://tndm.fr" target="_blank" rel="noopener noreferrer">tndm.fr</a>) et de l\'app (<a href="https://chatvote.org/" target="_blank" rel="noopener noreferrer">chatvote.org</a>) en frameworks JavaScript récents (Next & Astro)',
         "Minimalisation de la data récoltée et utilisée, sécurisation par design, réduction des dépendances, simplification",
@@ -43,10 +47,10 @@ export const experience: Record<Locale, Job[]> = {
       ],
     },
     {
-      tab: "Freelance",
+      tab: { role: "PM & Dev Full Stack", meta: "Freelance · 2025 – auj." },
       title: "Product Manager & Développeur Full Stack — Freelance",
       time: ["Juin 2025", "Maintenant"],
-      description: "Freelance · Paris et périphérie · Hybride",
+      description: "",
       list: [
         "Développement de site e-commerce",
         "Contribution au développement du SaaS d'une startup dans le milieu social",
@@ -61,11 +65,11 @@ export const experience: Record<Locale, Job[]> = {
       ],
     },
     {
-      tab: "Dcrypte",
+      tab: { role: "Product Manager", meta: "Dcrypte · 2025 – 2026" },
       title: "Product Manager — Dcrypte (SaaS Datahouse)",
       time: ["Septembre 2025", "Janvier 2026"],
       description:
-        'Mission freelance · Paris et périphérie · Hybride<br><br>Piloté en autonomie totale la création de nouveaux modules de gestion pour les associations à missions pénales du SaaS <a href="https://www.dcrypte.fr/data-house/" target="_blank" rel="noopener noreferrer">Datahouse</a>, de la réponse à l\'appel d\'offres (remporté en exclusivité) jusqu\'à la livraison.<br><br><strong>Résultats :</strong> livraison dans les temps malgré un planning contraint (4 mois) ; +30 % d\'ARR pour Dcrypte et ouverture d\'un nouveau segment de marché ; satisfaction client totale, avec 3 nouveaux prospects apportés par ce client dans le mois suivant la livraison.',
+        'Piloté en autonomie totale la création de nouveaux modules de gestion pour les associations à missions pénales du SaaS <a href="https://www.dcrypte.fr/data-house/" target="_blank" rel="noopener noreferrer">Datahouse</a>, de la réponse à l\'appel d\'offres (remporté en exclusivité) jusqu\'à la livraison.<br><br><strong>Résultats :</strong> livraison dans les temps malgré un planning contraint (4 mois) ; +30 % d\'ARR pour Dcrypte et ouverture d\'un nouveau segment de marché ; satisfaction client totale, avec 3 nouveaux prospects apportés par ce client dans le mois suivant la livraison.',
       list: [
         "Recherche utilisateur et conception UX/UI (Figma), rédaction des spécifications fonctionnelles",
         "Management du backlog produit d'une équipe de 3 développeurs : priorisation, refinement, user stories, sprints hebdomadaires",
@@ -74,11 +78,11 @@ export const experience: Record<Locale, Job[]> = {
       stack: ["Figma", "MongoDB Atlas", "ETL", "CI/CD sur Azure DevOps"],
     },
     {
-      tab: "APMF",
+      tab: { role: "Développeur Fullstack", meta: "APMF · 2024 – 2025" },
       title: "Développeur Fullstack — APMF",
       time: ["Novembre 2024", "Juillet 2025"],
       description:
-        'Mission freelance · Paris et périphérie · À distance<br><br>En collaboration avec le CTO et une équipe de 2 développeurs, pilotage de la refonte complète du site du client (<a href="https://www.apmf.fr" target="_blank" rel="noopener noreferrer">apmf.fr</a>) puis de sa boutique en ligne : conception produit (UX/UI Figma), spécifications fonctionnelles et techniques, développement (Next.js, Payload CMS, paiement Stripe).<br><br><strong>Résultats :</strong>',
+        'En collaboration avec le CTO et une équipe de 2 développeurs, pilotage de la refonte complète du site du client (<a href="https://www.apmf.fr" target="_blank" rel="noopener noreferrer">apmf.fr</a>) puis de sa boutique en ligne : conception produit (UX/UI Figma), spécifications fonctionnelles et techniques, développement (Next.js, Payload CMS, paiement Stripe).<br><br><strong>Résultats :</strong>',
       list: [
         "Autant de souscriptions et ventes générées en 1 mois qu'en 14 mois auparavant (sans paid media ni SEA)",
         "Automatisation des process de souscription",
@@ -94,7 +98,7 @@ export const experience: Record<Locale, Job[]> = {
       ],
     },
     {
-      tab: "Oclock",
+      tab: { role: "Formation Dev Web", meta: "Oclock · 2023 – 2024" },
       title: "Formation Développeur Web — Oclock",
       time: ["Décembre 2023", "Juin 2024"],
       description:
@@ -113,66 +117,72 @@ export const experience: Record<Locale, Job[]> = {
       stack: [],
     },
     {
-      tab: "Razorfish",
+      tab: { role: "Directeur Conseil Senior", meta: "Razorfish · 2023" },
       title: "Directeur Conseil Senior — Razorfish Paris (Groupe Publicis)",
       time: ["Avril 2023", "Septembre 2023"],
       description:
-        "CDI · Paris · Hybride<br><br>Client : Nissan AMIEO (Afrique, Moyen-Orient, Inde, Europe & Océanie).<br><br>Partenariat avec les expertise leads de Razorfish pour piloter la création de valeur end-to-end sur la région Nissan AMIEO et auprès du comité de direction de l'agence (Agency Leadership Team).",
+        "Client : Nissan AMIEO (Afrique, Moyen-Orient, Inde, Europe & Océanie).<br><br>Partenariat avec les expertise leads de Razorfish pour piloter la création de valeur end-to-end sur la région Nissan AMIEO et auprès du comité de direction de l'agence (Agency Leadership Team).",
       list: [],
       stack: [],
     },
     {
-      tab: "Microsoft",
-      title:
-        "Directeur Conseil Senior, client Microsoft — Wunderman Thompson France",
-      time: ["Juillet 2020", "Mars 2023"],
-      description:
-        "CDI · Paris et périphérie<br><br>Area Team Lead pour le marché français.",
-      list: [
-        "Réinternalisation de l'équipe dédiée à l'agence mi-2020 et montée en charge de 8 à 23 personnes, managées au quotidien",
-        "Pilotage des projets, scopes et delivery sur les campagnes, événements, la data et l'ensemble du social media de Microsoft France",
-        "Coordination stratégique avec les décideurs clés chez Microsoft",
-        "Suivi des KPIs, reporting interne et client, création et animation de revues trimestrielles",
-        "Coordination avec la communauté globale Wunderman Thompson (1 000+ personnes)",
-      ],
+      tab: {
+        role: "Directeur Conseil Senior",
+        meta: "Wunderman Thompson · 2018 – 2023",
+      },
+      title: "Directeur Conseil Senior — Wunderman Thompson France",
+      time: ["Mai 2018", "Mars 2023"],
+      description: "",
+      list: [],
       stack: [],
+      roles: [
+        {
+          title: "Client Microsoft",
+          time: ["Juillet 2020", "Mars 2023"],
+          description: "Area Team Lead pour le marché français.",
+          list: [
+            "Réinternalisation de l'équipe dédiée à l'agence mi-2020 et montée en charge de 8 à 23 personnes, managées au quotidien",
+            "Pilotage des projets, scopes et delivery sur les campagnes, événements, la data et l'ensemble du social media de Microsoft France",
+            "Coordination stratégique avec les décideurs clés chez Microsoft",
+            "Suivi des KPIs, reporting interne et client, création et animation de revues trimestrielles",
+            "Coordination avec la communauté globale Wunderman Thompson (1 000+ personnes)",
+          ],
+        },
+        {
+          title: "Client MSD France (Merck Sharp & Dohme)",
+          time: ["Janvier 2020", "Décembre 2021"],
+          description:
+            "<strong>Résultats :</strong> KPI de delivery 48-72h tenu ; baisse des coûts de plus de 30 % par rapport au scope des agences précédentes ; qualité des productions nettement améliorée et uniformisation de la plateforme de marque sur tous les supports ; visibilité totale du client sur la chaîne de production grâce à un point de contact unique.",
+          list: [
+            "Création ex-nihilo d'une agence interne de 8 personnes dédiées, in-house chez le client, en coordination avec les équipes de l'agence (stratégie, création, production)",
+            "Consolidation chez un seul partenaire de toute la production print et digital d'un laboratoire pharmaceutique qui travaillait auparavant avec 4 agences différentes",
+            "Création from scratch de tous les process, workflows et systèmes de coordination des briefs",
+          ],
+        },
+        {
+          title: "Client FCA (Fiat Chrysler Automobiles)",
+          time: ["Mai 2018", "Décembre 2019"],
+          description:
+            "Zones géographiques : France, Maroc, Belgique, Pays-Bas & Luxembourg.",
+          list: [
+            "Management d'un hub de 23 collaborateurs (chefs de projet, community managers, webdesigners) au service de 5 marchés",
+            "Garant de la relation avec les décideurs côté client",
+            "Gestion financière du compte : négociation des contrats, devis, suivi de marge et projections",
+            "Analyse des besoins clients et définition de la stratégie sur les prestations offertes",
+            "Pilotage du delivery, coordination et suivi des jalons ; contrôle et analyse de la performance des campagnes",
+          ],
+        },
+      ],
     },
     {
-      tab: "MSD",
-      title:
-        "Directeur Conseil Senior, client MSD France (Merck Sharp & Dohme) — Wunderman Thompson France",
-      time: ["Janvier 2020", "Décembre 2021"],
-      description:
-        "CDI · Paris et périphérie<br><br><strong>Résultats :</strong> KPI de delivery 48-72h tenu ; baisse des coûts de plus de 30 % par rapport au scope des agences précédentes ; qualité des productions nettement améliorée et uniformisation de la plateforme de marque sur tous les supports ; visibilité totale du client sur la chaîne de production grâce à un point de contact unique.",
-      list: [
-        "Création ex-nihilo d'une agence interne de 8 personnes dédiées, in-house chez le client, en coordination avec les équipes de l'agence (stratégie, création, production)",
-        "Consolidation chez un seul partenaire de toute la production print et digital d'un laboratoire pharmaceutique qui travaillait auparavant avec 4 agences différentes",
-        "Création from scratch de tous les process, workflows et systèmes de coordination des briefs",
-      ],
-      stack: [],
-    },
-    {
-      tab: "FCA",
-      title:
-        "Directeur Conseil Senior, client FCA (Fiat Chrysler Automobiles) — Wunderman Thompson France",
-      time: ["Mai 2018", "Décembre 2019"],
-      description:
-        "CDI · Paris et périphérie<br><br>Zones géographiques : France, Maroc, Belgique, Pays-Bas & Luxembourg.",
-      list: [
-        "Management d'un hub de 23 collaborateurs (chefs de projet, community managers, webdesigners) au service de 5 marchés",
-        "Garant de la relation avec les décideurs côté client",
-        "Gestion financière du compte : négociation des contrats, devis, suivi de marge et projections",
-        "Analyse des besoins clients et définition de la stratégie sur les prestations offertes",
-        "Pilotage du delivery, coordination et suivi des jalons ; contrôle et analyse de la performance des campagnes",
-      ],
-      stack: [],
-    },
-    {
-      tab: "Conseil freelance",
+      tab: {
+        role: "Consultant digital senior",
+        meta: "Freelance · 2017 – 2018",
+      },
       title: "Consultant senior en stratégie & exécution digitale — Freelance",
       time: ["Juin 2017", "Mai 2018"],
       description:
-        "Freelance · Paris et périphérie<br><br>Clients : Haribo France, Lactel & Groupe Lactalis, Makolab France & Pologne.",
+        "Clients : Haribo France, Lactel & Groupe Lactalis, Makolab France & Pologne.",
       list: [
         "Recommandations stratégiques et stratégies de communication digitale",
         "Direction de projets et coordination d'acteurs pluridisciplinaires",
@@ -182,11 +192,11 @@ export const experience: Record<Locale, Job[]> = {
       stack: [],
     },
     {
-      tab: "Altran",
+      tab: { role: "Solution Manager", meta: "Altran · 2016 – 2017" },
       title: "Solution Manager, Expertise Center Digital — Altran France",
       time: ["Février 2016", "Mai 2017"],
       description:
-        "Puteaux<br><br>Au sein d'une « task-force » digital, en charge de développer l'offre d'Altran sur le digital et de la promouvoir auprès de ses clients et prospects.<br><br>Missions de consulting sur la stratégie digitale des clients et prospects d'Altran (SNCF, Auchan, Nissan, PSA, etc.) :",
+        "Au sein d'une « task-force » digital, en charge de développer l'offre d'Altran sur le digital et de la promouvoir auprès de ses clients et prospects.<br><br>Missions de consulting sur la stratégie digitale des clients et prospects d'Altran (SNCF, Auchan, Nissan, PSA, etc.) :",
       list: [
         "Réponses à appel d'offres, dossiers techniques",
         "Structuration de l'offre et recommandations stratégiques",
@@ -194,11 +204,11 @@ export const experience: Record<Locale, Job[]> = {
       stack: [],
     },
     {
-      tab: "Škoda",
+      tab: { role: "Brand Digital Manager", meta: "Škoda · 2012 – 2016" },
       title: "Brand Digital Manager — Volkswagen Group France (marque Škoda)",
       time: ["Octobre 2012", "Février 2016"],
       description:
-        "Villers-Cotterêts<br><br>Responsable de la stratégie digitale de la marque, de sa réalisation et de la coordination internationale avec les trois maisons mères.",
+        "Responsable de la stratégie digitale de la marque, de sa réalisation et de la coordination internationale avec les trois maisons mères.",
       list: [
         "Responsable de l'intégralité des supports digitaux : sites web, outils et plateformes de la marque et de son réseau de distributeurs",
         "Plans média et campagnes 360, ATL & BTL, réseaux sociaux officiels",
@@ -210,11 +220,11 @@ export const experience: Record<Locale, Job[]> = {
       stack: [],
     },
     {
-      tab: "MyRenault",
+      tab: { role: "Responsable Pôle eCRM", meta: "Renault · 2012" },
       title: "Responsable Pôle eCRM, MyRenault — Renault Digital",
       time: ["Mars 2012", "Octobre 2012"],
       description:
-        "Guyancourt - Technocentre<br><br>Gestion d'une équipe de consultants qui répondait aux besoins en AMOA du client sur la plateforme digitale dédiée à ses clients (MyRenault).",
+        "Gestion d'une équipe de consultants qui répondait aux besoins en AMOA du client sur la plateforme digitale dédiée à ses clients (MyRenault).",
       list: [
         "Pilotage en AMOA de l'agence",
         "Rédaction des spécifications fonctionnelles, recette technique et fonctionnelle",
@@ -225,12 +235,15 @@ export const experience: Record<Locale, Job[]> = {
       stack: [],
     },
     {
-      tab: "Renault Digital Factory",
+      tab: {
+        role: "Chef de projets déploiement",
+        meta: "Renault · 2010 – 2012",
+      },
       title:
         "Chef de Projets Déploiement & Coordination Pays, Digital Factory — Renault Digital",
       time: ["Mai 2010", "Mars 2012"],
       description:
-        "Guyancourt - Technocentre<br><br>Chargé du déploiement et de l'animation de la plateforme internet internationale de Renault dans les marchés émergents et à fort potentiel. Coordination et support en autonomie de plus de 30 pays (Asie, Afrique, Amérique Latine).",
+        "Chargé du déploiement et de l'animation de la plateforme internet internationale de Renault dans les marchés émergents et à fort potentiel. Coordination et support en autonomie de plus de 30 pays (Asie, Afrique, Amérique Latine).",
       list: [
         "Déploiement et coordination de la stratégie d'unification de l'identité visuelle du client dans le monde",
         "Coordination de dispositifs de lancement produit (minisites)",
@@ -240,7 +253,10 @@ export const experience: Record<Locale, Job[]> = {
       stack: [],
     },
     {
-      tab: "Toyota",
+      tab: {
+        role: "Assistant chef de projets CRM",
+        meta: "Toyota · 2008 – 2009",
+      },
       title: "Assistant Chef de Projets CRM — Toyota France",
       time: ["Janvier 2008", "Septembre 2009"],
       description:
@@ -256,11 +272,11 @@ export const experience: Record<Locale, Job[]> = {
   ],
   en: [
     {
-      tab: "TANDEM",
+      tab: { role: "Product Manager & Builder", meta: "TANDEM · 2026 – now" },
       title: "Product Manager & Builder — TANDEM",
       time: ["August 2026", "Present"],
       description:
-        "Freelance · Paris · Remote<br><br>Product Management: Discovery and Delivery in progress, Growth & Scale coming next.",
+        "Product Management: Discovery and Delivery in progress, Growth & Scale coming next.",
       list: [
         'Built, single-handedly, the association\'s website (<a href="https://tndm.fr" target="_blank" rel="noopener noreferrer">tndm.fr</a>) and app (<a href="https://chatvote.org/" target="_blank" rel="noopener noreferrer">chatvote.org</a>) using modern JavaScript frameworks (Next & Astro)',
         "Data minimization, security by design, reduced dependencies, simplification",
@@ -278,10 +294,10 @@ export const experience: Record<Locale, Job[]> = {
       ],
     },
     {
-      tab: "Freelance",
+      tab: { role: "PM & Full Stack Dev", meta: "Freelance · 2025 – now" },
       title: "Product Manager & Full Stack Developer — Freelance",
       time: ["June 2025", "Present"],
-      description: "Freelance · Paris area · Hybrid",
+      description: "",
       list: [
         "E-commerce website development",
         "Contributed to building the SaaS product of a social-sector startup",
@@ -296,11 +312,11 @@ export const experience: Record<Locale, Job[]> = {
       ],
     },
     {
-      tab: "Dcrypte",
+      tab: { role: "Product Manager", meta: "Dcrypte · 2025 – 2026" },
       title: "Product Manager — Dcrypte (Datahouse SaaS)",
       time: ["September 2025", "January 2026"],
       description:
-        'Freelance engagement · Paris area · Hybrid<br><br>Led, end-to-end and fully autonomously, the build of new case-management modules for criminal-justice-mandated nonprofits on the <a href="https://www.dcrypte.fr/data-house/" target="_blank" rel="noopener noreferrer">Datahouse</a> SaaS platform — from winning the RFP (exclusive award) to delivery.<br><br><strong>Results:</strong> delivered on time despite a tight 4-month deadline; +30% ARR for Dcrypte and entry into a brand-new market segment; full client satisfaction, with 3 new prospects referred by this client within a month of delivery.',
+        'Led, end-to-end and fully autonomously, the build of new case-management modules for criminal-justice-mandated nonprofits on the <a href="https://www.dcrypte.fr/data-house/" target="_blank" rel="noopener noreferrer">Datahouse</a> SaaS platform — from winning the RFP (exclusive award) to delivery.<br><br><strong>Results:</strong> delivered on time despite a tight 4-month deadline; +30% ARR for Dcrypte and entry into a brand-new market segment; full client satisfaction, with 3 new prospects referred by this client within a month of delivery.',
       list: [
         "User research and UX/UI design (Figma), authored functional specifications",
         "Owned the product backlog for a team of 3 developers: prioritization, refinement, user stories, weekly sprints",
@@ -309,12 +325,11 @@ export const experience: Record<Locale, Job[]> = {
       stack: ["Figma", "MongoDB Atlas", "ETL", "CI/CD on Azure DevOps"],
     },
     {
-      tab: "APMF",
-      title:
-        "Freelance Product Manager — Association pour la Médiation Familiale",
+      tab: { role: "Fullstack Developer", meta: "APMF · 2024 – 2025" },
+      title: "Fullstack Developer — APMF",
       time: ["November 2024", "July 2025"],
       description:
-        'Freelance engagement · Paris area · Remote<br><br>Led a full redesign of the website (<a href="https://www.apmf.fr" target="_blank" rel="noopener noreferrer">apmf.fr</a>), then of the online store: product design (UX/UI in Figma), functional and technical specs, development (Next.js, Payload CMS, Stripe payments).<br><br><strong>Results:</strong>',
+        'In collaboration with the CTO and a team of 2 developers, led a full redesign of the client\'s website (<a href="https://www.apmf.fr" target="_blank" rel="noopener noreferrer">apmf.fr</a>), then of the online store: product design (UX/UI in Figma), functional and technical specs, development (Next.js, Payload CMS, Stripe payments).<br><br><strong>Results:</strong>',
       list: [
         "As many subscriptions and sales generated in 1 month as in the previous 14 months (with no paid media or SEA)",
         "Automated subscription processes",
@@ -330,7 +345,7 @@ export const experience: Record<Locale, Job[]> = {
       ],
     },
     {
-      tab: "Oclock",
+      tab: { role: "Web Dev Training", meta: "Oclock · 2023 – 2024" },
       title: "Fullstack JS Web Developer Training — Oclock",
       time: ["December 2023", "June 2024"],
       description:
@@ -349,66 +364,72 @@ export const experience: Record<Locale, Job[]> = {
       stack: [],
     },
     {
-      tab: "Razorfish",
+      tab: { role: "Senior Client Director", meta: "Razorfish · 2023" },
       title: "Senior Client Director — Razorfish Paris (Publicis Group)",
       time: ["April 2023", "September 2023"],
       description:
-        "Permanent · Paris · Hybrid<br><br>Client: Nissan AMIEO (Africa, Middle East, India, Europe & Oceania).<br><br>Partnered with Razorfish's expertise leads to drive end-to-end value for the Nissan AMIEO region and the Agency Leadership Team.",
+        "Client: Nissan AMIEO (Africa, Middle East, India, Europe & Oceania).<br><br>Partnered with Razorfish's expertise leads to drive end-to-end value for the Nissan AMIEO region and the Agency Leadership Team.",
       list: [],
       stack: [],
     },
     {
-      tab: "Microsoft",
-      title:
-        "Senior Client Director, Microsoft account — Wunderman Thompson France",
-      time: ["July 2020", "March 2023"],
-      description:
-        "Permanent · Paris area<br><br>Area Team Lead for the French market.",
-      list: [
-        "Brought the dedicated account team back in-house in mid-2020 and scaled it from 8 to 23 people, managed day-to-day",
-        "Directed projects, scopes, and delivery across campaigns, events, data, and all of Microsoft France's social media",
-        "Coordinated strategically with key client decision-makers at Microsoft",
-        "Tracked KPIs, ran internal and client reporting, created and led quarterly business reviews",
-        "Coordinated with the wider Wunderman Thompson community (1,000+ people)",
-      ],
+      tab: {
+        role: "Senior Client Director",
+        meta: "Wunderman Thompson · 2018 – 2023",
+      },
+      title: "Senior Client Director — Wunderman Thompson France",
+      time: ["May 2018", "March 2023"],
+      description: "",
+      list: [],
       stack: [],
+      roles: [
+        {
+          title: "Microsoft account",
+          time: ["July 2020", "March 2023"],
+          description: "Area Team Lead for the French market.",
+          list: [
+            "Brought the dedicated account team back in-house in mid-2020 and scaled it from 8 to 23 people, managed day-to-day",
+            "Directed projects, scopes, and delivery across campaigns, events, data, and all of Microsoft France's social media",
+            "Coordinated strategically with key client decision-makers at Microsoft",
+            "Tracked KPIs, ran internal and client reporting, created and led quarterly business reviews",
+            "Coordinated with the wider Wunderman Thompson community (1,000+ people)",
+          ],
+        },
+        {
+          title: "MSD France account (Merck Sharp & Dohme)",
+          time: ["January 2020", "December 2021"],
+          description:
+            "<strong>Results:</strong> hit a 48–72h delivery KPI; cut costs by more than 30% versus the previous agency scope; markedly improved production quality and unified the brand platform across all materials; gave the client full visibility into the production chain through a single point of contact.",
+          list: [
+            "Built an in-house agency from scratch — 8 dedicated staff working on-site at the client — in coordination with the agency's own teams (strategy, creative, production)",
+            "Consolidated all print and digital production for a pharmaceutical company, previously split across 4 different agencies, into a single partner",
+            "Designed all processes, workflows, and brief-coordination systems from the ground up",
+          ],
+        },
+        {
+          title: "FCA account (Fiat Chrysler Automobiles)",
+          time: ["May 2018", "December 2019"],
+          description:
+            "Geographic scope: France, Morocco, Belgium, Netherlands & Luxembourg.",
+          list: [
+            "Managed a hub of 23 people (project managers, community managers, web designers) serving 5 markets",
+            "Primary point of contact for client-side decision-makers",
+            "Owned the account's financial management: contract negotiation, quotes, margin tracking and projections",
+            "Analyzed client needs and defined strategy for the services offered",
+            "Oversaw delivery, coordination and milestone tracking; monitored and analyzed campaign performance",
+          ],
+        },
+      ],
     },
     {
-      tab: "MSD",
-      title:
-        "Senior Client Director, MSD France account (Merck Sharp & Dohme) — Wunderman Thompson France",
-      time: ["January 2020", "December 2021"],
-      description:
-        "Permanent · Paris area<br><br><strong>Results:</strong> hit a 48–72h delivery KPI; cut costs by more than 30% versus the previous agency scope; markedly improved production quality and unified the brand platform across all materials; gave the client full visibility into the production chain through a single point of contact.",
-      list: [
-        "Built an in-house agency from scratch — 8 dedicated staff working on-site at the client — in coordination with the agency's own teams (strategy, creative, production)",
-        "Consolidated all print and digital production for a pharmaceutical company, previously split across 4 different agencies, into a single partner",
-        "Designed all processes, workflows, and brief-coordination systems from the ground up",
-      ],
-      stack: [],
-    },
-    {
-      tab: "FCA",
-      title:
-        "Senior Client Director, FCA account (Fiat Chrysler Automobiles) — Wunderman Thompson France",
-      time: ["May 2018", "December 2019"],
-      description:
-        "Permanent · Paris area<br><br>Geographic scope: France, Morocco, Belgium, Netherlands & Luxembourg.",
-      list: [
-        "Managed a hub of 23 people (project managers, community managers, web designers) serving 5 markets",
-        "Primary point of contact for client-side decision-makers",
-        "Owned the account's financial management: contract negotiation, quotes, margin tracking and projections",
-        "Analyzed client needs and defined strategy for the services offered",
-        "Oversaw delivery, coordination and milestone tracking; monitored and analyzed campaign performance",
-      ],
-      stack: [],
-    },
-    {
-      tab: "Freelance consulting",
+      tab: {
+        role: "Senior Digital Consultant",
+        meta: "Freelance · 2017 – 2018",
+      },
       title: "Freelance Senior Digital Strategy & Execution Consultant",
       time: ["June 2017", "May 2018"],
       description:
-        "Freelance · Paris area<br><br>Clients: Haribo France, Lactel & Lactalis Group, Makolab France & Poland.",
+        "Clients: Haribo France, Lactel & Lactalis Group, Makolab France & Poland.",
       list: [
         "Strategic recommendations and digital communication strategy",
         "Project leadership and coordination of cross-functional stakeholders",
@@ -418,11 +439,11 @@ export const experience: Record<Locale, Job[]> = {
       stack: [],
     },
     {
-      tab: "Altran",
+      tab: { role: "Solution Manager", meta: "Altran · 2016 – 2017" },
       title: "Solution Manager, Digital Expertise Center — Altran France",
       time: ["February 2016", "May 2017"],
       description:
-        "Puteaux<br><br>Part of a digital \"task-force\", responsible for developing Altran's digital offering and promoting it to clients and prospects.<br><br>Digital strategy consulting for Altran's clients and prospects (SNCF, Auchan, Nissan, PSA, etc.):",
+        "Part of a digital \"task-force\", responsible for developing Altran's digital offering and promoting it to clients and prospects.<br><br>Digital strategy consulting for Altran's clients and prospects (SNCF, Auchan, Nissan, PSA, etc.):",
       list: [
         "RFP responses, technical proposals",
         "Offer structuring and strategic recommendations",
@@ -430,11 +451,11 @@ export const experience: Record<Locale, Job[]> = {
       stack: [],
     },
     {
-      tab: "Škoda",
+      tab: { role: "Brand Digital Manager", meta: "Škoda · 2012 – 2016" },
       title: "Brand Digital Manager — Volkswagen Group France (Škoda brand)",
       time: ["October 2012", "February 2016"],
       description:
-        "Villers-Cotterêts<br><br>Owned the brand's digital strategy, its execution, and international coordination with the three parent companies.",
+        "Owned the brand's digital strategy, its execution, and international coordination with the three parent companies.",
       list: [
         "Owned all digital brand assets: brand, business, and content websites, plus tools and platforms for the brand and its dealer network",
         "360° media plans and campaigns, ATL & BTL, official social media channels",
@@ -446,11 +467,11 @@ export const experience: Record<Locale, Job[]> = {
       stack: [],
     },
     {
-      tab: "MyRenault",
+      tab: { role: "eCRM Team Lead", meta: "Renault · 2012" },
       title: "eCRM Team Lead, MyRenault — Renault Digital",
       time: ["March 2012", "October 2012"],
       description:
-        "Guyancourt - Technocentre<br><br>Led a team of consultants handling the client's business analysis (AMOA) needs for its dedicated customer digital platform (MyRenault).",
+        "Led a team of consultants handling the client's business analysis (AMOA) needs for its dedicated customer digital platform (MyRenault).",
       list: [
         "Managed the agency relationship in an AMOA capacity",
         "Wrote functional specifications; led technical and functional acceptance testing",
@@ -461,12 +482,12 @@ export const experience: Record<Locale, Job[]> = {
       stack: [],
     },
     {
-      tab: "Renault Digital Factory",
+      tab: { role: "Country Deployment PM", meta: "Renault · 2010 – 2012" },
       title:
         "Project Manager, Country Deployment & Coordination, Digital Factory — Renault Digital",
       time: ["May 2010", "March 2012"],
       description:
-        "Guyancourt - Technocentre<br><br>Responsible for deploying and running Renault's international web platform across emerging and high-potential markets. Coordinated and supported 30+ countries autonomously (Asia, Africa, Latin America).",
+        "Responsible for deploying and running Renault's international web platform across emerging and high-potential markets. Coordinated and supported 30+ countries autonomously (Asia, Africa, Latin America).",
       list: [
         "Deployed and coordinated the client's global visual identity unification strategy",
         "Coordinated product launch initiatives (minisites)",
@@ -476,7 +497,7 @@ export const experience: Record<Locale, Job[]> = {
       stack: [],
     },
     {
-      tab: "Toyota",
+      tab: { role: "CRM Project Assistant", meta: "Toyota · 2008 – 2009" },
       title: "CRM Project Assistant — Toyota France",
       time: ["January 2008", "September 2009"],
       description:
